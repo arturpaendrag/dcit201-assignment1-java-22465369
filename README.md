@@ -8,7 +8,7 @@ Link to the public repository:
 Question 1: Encapsulation
 
 How to run:
-1. Open a terminal by clicking on the Terminal tab in VS code.
+1. Open the terminal by right-clicking on the q1-encapsulation folder and selecting Integrated Terminal.
 2. Select GitBash from the dropdown in the top right corner of the terminal.
 3. In bash terminal, change the directory to match the exact file pathway of the q1-encapsulation folder.
 4. Then type in "javac *.java". If no response or errors then move on to the next step.
@@ -45,7 +45,7 @@ Any external code could directly write wallet.balance = 999999; or wallet.balanc
 Question 2: Inheritance
 
 How to run:
-1. Open a terminal by clicking on the Terminal tab in VS code.
+1. Open the terminal by right-clicking on the q2-inheritance folder and selecting Integrated Terminal.
 2. Select GitBash from the dropdown in the top right corner of the terminal.
 3. In bash terminal, change the directory to match the exact file pathway of the q2-inheritance folder.
 4. Then type in "javac *.java". If no response or errors then move on to the next step.
@@ -76,7 +76,45 @@ Taxi.java:25: error: getRegistrationNumber() in Taxi cannot override getRegistra
 Explanation of this error:
 getRegistrationNumber() is declared final in Vehicle, which prevents any subclass from changing its implementation. This guarantees that a vehicle's registration identifier always behaves consistently across the entire hierarchy.
 
+
+
 Question 3: Polymorphism
+
+How to run:
+1. Open the terminal by right-clicking on the q3-polymorphism folder and selecting Integrated Terminal.
+2. Select GitBash from the dropdown in the top right corner of the terminal.
+3. In bash terminal, change the directory to match the exact file pathway of the q3-polymorphism folder.
+4. Then type in "javac *.java". If no response or errors then move on to the next step.
+5. Type in "java PayrollTest" and press enter.
+
+Output:
+--- Staff List ---
+EMP-01 | Efua Owusu | Salaried | GHS 4500.00
+EMP-02 | Yaw Mensah | Hourly | GHS 4375.00
+EMP-03 | Abena Asante | Commission | GHS 3500.00
+INT-01 | Kofi Darko | Intern | GHS 1200.00
+
+Total Payroll: GHS 13575.00
+Default Bonus (10%) for Efua Owusu: GHS 450.00
+Custom Bonus (15%) for Efua Owusu: GHS 675.00
+
+--- Descriptions ---
+Efua Owusu is on a fixed amount.
+Yaw Mensah worked 170.0 hours.
+Abena Asante made GHS 15000.00 in sales.
+Kofi Darko is on a fixed amount.
+
+Compile-time polymorphism:
+The two calculateBonus methods in Payroll (calculateBonus(Employee e) and calculateBonus(Employee e, double percent)).
+
+Run-time polymorphism:
+Calling e.calculatePay() and e.getRole() on Employee references inside Payroll.totalPayroll() and Employee.toString().
+
+Why each employee prints out the correct role:
+Even though the array's reference type is Employee[], Java uses dynamic method dispatch at run time to invoke the overridden getRole() and calculatePay() methods belonging to each object's actual subclass type (HourlyEmployee, CommissionEmployee, Intern, or Employee).
+
+
+
 Question 4: Abstraction
 
 A.I. use statement
