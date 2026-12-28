@@ -117,4 +117,39 @@ Even though the array's reference type is Employee[], Java uses dynamic method d
 
 Question 4: Abstraction
 
+How to run:
+1. Open the terminal by right-clicking on the q4-abstraction folder and selecting Integrated Terminal.
+2. Select GitBash from the dropdown in the top right corner of the terminal.
+3. In bash terminal, change the directory to match the exact file pathway of the q4-abstraction folder.
+4. Then type in "javac *.java". If no response or errors then move on to the next step.
+5. Type in "java NotificationTest" and press enter.
+
+Output:
+--- Sending All ---
+[SMS] Sent to 0241234567 | "Class starts at 8:00 AM tomorr..." | Cost: GHS 0.05
+[SMS] Sent to 0509876543 | "Reminder: Your Object-Oriented..." | Cost: GHS 0.10
+[Email] Sent to student@htu.edu.gh | "Exam timetable has been releas..." | Cost: GHS 0.00
+[Push] Sent to tok_abc123456 | "New lecture slides uploaded!" | Cost: GHS 0.00
+[Email] FAILED: Invalid recipient 'invalid-email'.
+Total Cost: GHS 0.15
+
+--- Scheduling Valid Schedulable Notifications ---
+[SMS] Scheduled for 2026-12-30 09:00 -> 0241234567
+[SMS] Scheduled for 2026-12-30 09:00 -> 0509876543
+[Email] Scheduled for 2026-12-30 09:00 -> student@htu.edu.gh
+
+Compiler error from trying new Notification(...) in main:
+NotificationTest.java:7: error: Notification is abstract; cannot be instantiated
+        new Notification("x", "y");
+        ^
+1 error
+
+Explanation of compiler error:
+Notification is an abstract class because it defines incomplete behavior (getChannel(), isValidRecipient(), getCost()). You can only instantiate concrete subclasses that implement those methods.
+
+Why Notification is an abstract class while Schedulable is an interface:
+Notification represents an "is-a" base concept that shares state (recipient, message) and common logic (send()) across all notification channels. Schedulable represents a capability ("can-do") that only some notifications support (SmsNotification and EmailNotification, but not PushNotification), and it could also be implemented by unrelated classes outside the Notification hierarchy.
+
+
+
 A.I. use statement
