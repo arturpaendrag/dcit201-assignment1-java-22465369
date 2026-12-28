@@ -39,7 +39,43 @@ bypass deposit, withdrawal, and daily-limit validation rules, for example, setti
 What could go wrongif balance were public:
 Any external code could directly write wallet.balance = 999999; or wallet.balance = -500; , completely bypassing PIN checks , DAILY_LIMIT, positive-amount checks, and transactionCount tracking.
 
+
+
+
 Question 2: Inheritance
+
+How to run:
+1. Open a terminal by clicking on the Terminal tab in VS code.
+2. Select GitBash from the dropdown in the top right corner of the terminal.
+3. In bash terminal, change the directory to match the exact file pathway of the q2-inheritance folder.
+4. Then type in "javac *.java". If no response or errors then move on to the next step.
+5. Type in "java VehicleTest" and press enter.
+
+Output:
+Reg: GR-1234-24 | Capacity: 15 | Route: Madina - Circle | 20 km Fare: GHS 21.00
+Reg: GW-5678-24 | Capacity: 4 | A/C: Yes | 20 km Fare: GHS 48.00
+Reg: AS-9012-23 | Capacity: 45 | Company: STC | 20 km Fare: GHS 55.00
+Reg: GT-3456-25 | Capacity: 32 | Company: VIP Jeoun | Wi-Fi: Yes | 20 km Fare: GHS 90.00
+
+Text diagaram of class hierarchy:
+
+Vehicle
++-----Trotro
++-----Taxi
++-----IntercityBus
+       +-----VipBus
+
+Overriding getRegistrationNumber() in Taxi:
+Compiler error:
+Taxi.java:25: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
+    public String getRegistrationNumber() {
+                  ^
+  overridden method is final
+1 error
+
+Explanation of this error:
+getRegistrationNumber() is declared final in Vehicle, which prevents any subclass from changing its implementation. This guarantees that a vehicle's registration identifier always behaves consistently across the entire hierarchy.
+
 Question 3: Polymorphism
 Question 4: Abstraction
 
